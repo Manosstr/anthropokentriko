@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: 'GFS Didot', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: #f3efe7;
+    color: #211f1b;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #a34435;
+    color: white;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.45rem;
+    left: 0;
+    height: 1px;
+    content: '';
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .read-link svg {
+    transition: transform 200ms ease;
+  }
+
+  .read-link:hover svg {
+    transform: translateX(0.25rem);
+  }
+
+  .social-link {
+    border-bottom: 1px solid rgb(33 31 27 / 20%);
+    padding: 0.35rem 0;
+    font-size: 0.7rem;
+    transition:
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .social-link:hover {
+    border-color: #a34435;
+    color: #a34435;
+  }
+
+  .article-body {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+    line-height: 1.75;
+  }
+
+  .article-body > p + p {
+    margin-top: 2rem;
+  }
+
+  .article-body .lead {
+    font-size: clamp(1.55rem, 2.25vw, 2rem);
+    line-height: 1.48;
+  }
+
+  .article-body .lead::first-letter {
+    float: left;
+    margin-right: 0.55rem;
+    padding-top: 0.15rem;
+    color: #a34435;
+    font-size: 5.8rem;
+    line-height: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "anthropokentriko · Τέχνη, Πολιτισμός, Ιστορία, Εκπαίδευση",
+  "description": "Explore articles on languages, texts, and literary history, offering philology enthusiasts thoughtful insights into how words and cultures evolve.",
+  "language": "el",
+  "icons": {
+    "icon": "favicon.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
