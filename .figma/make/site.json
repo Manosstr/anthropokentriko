@@ -1,9 +1,9 @@
 {
   "title": "anthropokentriko · Τέχνη, Πολιτισμός, Ιστορία, Εκπαίδευση",
-  "description": "Explore articles on languages, texts, and literary history, offering philology enthusiasts thoughtful insights into how words and cultures evolve.",
+  "description": "Άρθρα για την τέχνη, τον πολιτισμό, την ιστορία και την εκπαίδευση: φιλολογικές ματιές στις λέξεις, τα κείμενα και τις ιδέες που μας διαμορφώνουν.",
   "language": "el",
   "icons": {
-    "icon": "favicon.png"
+    "icon": "/favicon.png"
   },
   "robots": {
     "index": false

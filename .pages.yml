@@ -1,0 +1,90 @@
+# Ρυθμίσεις για τον επεξεργαστή https://app.pagescms.org
+# Κάθε αποθήκευση εδώ δημοσιεύει αυτόματα το site σε ~1 λεπτό.
+
+media:
+  input: public/images/articles
+  output: /images/articles
+  rename: safe
+  categories: [image]
+
+content:
+  - name: articles
+    label: Άρθρα
+    type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Τίτλος
+        type: string
+        required: true
+        description: "Ο τίτλος εμφανίζεται ως μπλε σύνδεσμος στο Google. Έως 60 χαρακτήρες, με τη βασική λέξη-κλειδί όσο πιο νωρίς γίνεται."
+      - name: title_italic
+        label: Πλάγιο τμήμα τίτλου (προαιρετικό)
+        type: string
+        description: "Το τέλος του τίτλου που θα φαίνεται με πλάγια γράμματα σε νέα γραμμή, π.χ. «ανά τους αιώνες». Μόνο για την εμφάνιση· δεν επηρεάζει το Google."
+      - name: subtitle
+        label: Υπότιτλος (προαιρετικό)
+        type: string
+        description: "Μια φράση κάτω από τον τίτλο στη σελίδα."
+      - name: description
+        label: Περιγραφή για το Google
+        type: text
+        required: true
+        description: "1–2 προτάσεις που εμφανίζονται κάτω από τον τίτλο στο Google και όταν μοιράζεται ο σύνδεσμος. Ιδανικά 120–160 χαρακτήρες. Γράψε τι θα μάθει ο αναγνώστης."
+      - name: date
+        label: Ημερομηνία δημοσίευσης
+        type: date
+        required: true
+      - name: updated
+        label: Ημερομηνία ενημέρωσης (προαιρετικό)
+        type: date
+        description: "Συμπλήρωσέ την όταν ανανεώνεις ένα παλιό άρθρο. Το Google προτιμά φρέσκο περιεχόμενο."
+      - name: category
+        label: Θεματική
+        type: select
+        required: true
+        options:
+          values: [Τέχνη, Πολιτισμός, Ιστορία, Εκπαίδευση, Λογοτεχνία]
+        description: "Κάθε θεματική έχει δική της σελίδα, που βοηθά το Google να καταλάβει τι καλύπτει το site."
+      - name: tags
+        label: Λέξεις-κλειδιά
+        type: string
+        list: true
+        description: "3–6 λέξεις ή φράσεις που θα έψαχνε κάποιος (π.χ. Όμηρος, κλέος). Συνδέουν το άρθρο με σχετικά άρθρα."
+      - name: cover
+        label: Εικόνα εξωφύλλου
+        type: image
+        description: "Εμφανίζεται πάνω στο άρθρο και ως προεπισκόπηση στο Facebook/Viber. Οριζόντια, τουλάχιστον 1200px πλάτος."
+      - name: cover_alt
+        label: Περιγραφή εικόνας (alt)
+        type: string
+        description: "Περιέγραψε τι δείχνει η εικόνα, π.χ. «Μαρμάρινο άγαλμα γυναίκας». Το Google και οι τυφλοί αναγνώστες «βλέπουν» την εικόνα μόνο από εδώ."
+      - name: cover_caption
+        label: Λεζάντα εικόνας (προαιρετικό)
+        type: string
+      - name: featured
+        label: Προβολή στην αρχική
+        type: boolean
+        default: false
+        description: "Αν είναι ενεργό, το άρθρο εμφανίζεται μεγάλο στην αρχική σελίδα. Αλλιώς εμφανίζεται το πιο πρόσφατο."
+      - name: draft
+        label: Πρόχειρο
+        type: boolean
+        default: false
+        description: "Όσο είναι ενεργό, το άρθρο δεν δημοσιεύεται και δεν το βλέπει το Google."
+      - name: slug
+        label: Διεύθυνση URL (προαιρετικό)
+        type: string
+        description: "Αφήστε το κενό: φτιάχνεται αυτόματα από τον τίτλο (π.χ. to-kleos-ana-tous-aiones). Αν αλλάξεις τον τίτλο ενός ήδη δημοσιευμένου άρθρου, γράψε εδώ την παλιά διεύθυνση για να μη χαθεί από το Google."
+      - name: body
+        label: Κείμενο
+        type: rich-text
+        options:
+          format: markdown
+        description: "Χρησιμοποίησε Επικεφαλίδες 2 για τις ενότητες (γίνονται αυτόματα πίνακας περιεχομένων) και βάλε συνδέσμους προς άλλα άρθρα σου."
