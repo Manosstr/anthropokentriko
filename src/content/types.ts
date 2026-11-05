@@ -11,6 +11,8 @@ export type ArticleSummary = {
   date: string
   dateLabel: string
   updated?: string
+  /** Writer of this article, if different from the site author. */
+  author?: string
   category: string
   categorySlug: string
   tags: Tag[]

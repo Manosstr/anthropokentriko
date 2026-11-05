@@ -41,6 +41,10 @@ content:
         label: Ημερομηνία δημοσίευσης
         type: date
         required: true
+      - name: author
+        label: Συγγραφέας (προαιρετικό)
+        type: string
+        description: "Μόνο αν το κείμενο το έγραψε άλλο πρόσωπο. Εμφανίζεται στο άρθρο και λέει στο Google ποιος το έγραψε."
       - name: updated
         label: Ημερομηνία ενημέρωσης (προαιρετικό)
         type: date

@@ -58,6 +58,7 @@ export function Hero({ kicker, article, as: Heading, linkTitle, children }: Hero
           </p>
           <div className="mt-6 flex items-center justify-between text-[0.67rem] font-semibold uppercase tracking-[0.14em]">
             <time dateTime={article.date}>{article.dateLabel}</time>
+            {article.author && <span>{article.author}</span>}
             <span>{article.readingTime} λεπτά ανάγνωσης</span>
           </div>
           {children}

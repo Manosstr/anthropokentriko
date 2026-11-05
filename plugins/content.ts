@@ -264,6 +264,7 @@ export function loadContent(root: string, base: string): Content {
       date,
       dateLabel: dateFormatter.format(new Date(`${date}T00:00:00Z`)),
       updated,
+      author: asString(data.author) || undefined,
       category,
       categorySlug: slugify(category),
       tags: tags.map((name) => ({ name, slug: slugify(name) })),

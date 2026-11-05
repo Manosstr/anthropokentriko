@@ -235,7 +235,9 @@ export function resolvePage(
             keywords: article.tags.map((t) => t.name).join(", "),
             wordCount: article.wordCount,
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
-            author: authorJsonLd(siteUrl),
+            author: article.author
+              ? { "@type": "Person", name: article.author }
+              : authorJsonLd(siteUrl),
             publisher: publisherJsonLd(siteUrl),
           },
           breadcrumbJsonLd(crumbs, siteUrl),
