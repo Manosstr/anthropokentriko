@@ -50,7 +50,7 @@ function Header() {
         </nav>
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="grid size-10 place-items-center rounded-full border border-[#211f1b]/30 md:hidden"
+          className="grid size-11 place-items-center rounded-full border border-[#211f1b]/30 md:hidden"
           aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -65,10 +65,15 @@ function Header() {
         <nav
           id="mobile-menu"
           aria-label="Κύρια πλοήγηση"
-          className="flex flex-col gap-4 border-t border-[#211f1b]/15 px-5 py-6 text-sm font-semibold md:hidden"
+          className="flex flex-col border-t border-[#211f1b]/15 px-5 py-3 text-base font-semibold md:hidden"
         >
           {navLinks.map((link) => (
-            <a key={link.to} href={href(link.to)} onClick={() => setMenuOpen(false)}>
+            <a
+              key={link.to}
+              href={href(link.to)}
+              onClick={() => setMenuOpen(false)}
+              className="py-3"
+            >
               {link.label}
             </a>
           ))}

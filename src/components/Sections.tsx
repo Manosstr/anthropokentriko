@@ -37,10 +37,10 @@ export function Hero({ kicker, article, as: Heading, linkTitle, children }: Hero
             {kicker}
           </div>
           <Heading
-            className={`max-w-4xl font-serif tracking-[-0.055em] ${
+            className={`max-w-4xl font-serif tracking-[-0.055em] [overflow-wrap:anywhere] ${
               long
-                ? "text-[clamp(2.8rem,6vw,5.6rem)] leading-[0.95]"
-                : "text-[clamp(4.2rem,9vw,8.5rem)] leading-[0.83]"
+                ? "text-[clamp(2.4rem,11vw,2.8rem)] leading-[1] md:text-[clamp(2.8rem,6vw,5.6rem)] md:leading-[0.95]"
+                : "text-[clamp(3rem,15vw,4.2rem)] leading-[0.9] md:text-[clamp(4.2rem,9vw,8.5rem)] md:leading-[0.83]"
             }`}
           >
             {linkTitle ? (
@@ -56,7 +56,7 @@ export function Hero({ kicker, article, as: Heading, linkTitle, children }: Hero
           <p className="font-serif text-xl italic text-[#5c5952]">
             {article.subtitle ?? article.description}
           </p>
-          <div className="mt-6 flex items-center justify-between text-[0.67rem] font-semibold uppercase tracking-[0.14em]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[0.67rem] font-semibold uppercase tracking-[0.14em]">
             <time dateTime={article.date}>{article.dateLabel}</time>
             {article.author && <span>{article.author}</span>}
             <span>{article.readingTime} λεπτά ανάγνωσης</span>
@@ -66,7 +66,7 @@ export function Hero({ kicker, article, as: Heading, linkTitle, children }: Hero
       </div>
 
       {article.cover && (
-        <figure className="relative mt-14 h-[60vh] max-h-[760px] min-h-[480px] overflow-hidden bg-[#6e2f28]">
+        <figure className="relative mt-10 h-[60vh] max-h-[460px] min-h-[300px] md:mt-14 md:max-h-[760px] md:min-h-[480px] overflow-hidden bg-[#6e2f28]">
           <img
             src={article.cover}
             alt={article.coverAlt}
@@ -130,7 +130,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
 
 export function ArticleGrid({ articles }: { articles: ArticleSummary[] }) {
   return (
-    <div className="grid gap-x-10 gap-y-16 md:grid-cols-3">
+    <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
       {articles.map((article) => (
         <ArticleCard key={article.slug} article={article} />
       ))}
@@ -150,15 +150,15 @@ export function SectionHeading({
   as?: "h1" | "h2"
 }) {
   return (
-    <div className="mb-12 flex items-end justify-between gap-6 border-b border-[#211f1b]/20 pb-6">
+    <div className="mb-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-[#211f1b]/20 pb-6">
       <div>
         <p className="mb-3 text-[0.67rem] font-semibold uppercase tracking-[0.18em] text-[#a34435]">
           {kicker}
         </p>
-        <Heading className="font-serif text-5xl tracking-[-0.035em] sm:text-6xl">{title}</Heading>
+        <Heading className="font-serif text-[clamp(2.5rem,11vw,3rem)] leading-none tracking-[-0.035em] [overflow-wrap:anywhere] sm:text-6xl">{title}</Heading>
       </div>
       {aside && (
-        <span className="hidden font-serif text-lg italic text-[#777168] sm:block">{aside}</span>
+        <span className="font-serif text-lg italic text-[#777168]">{aside}</span>
       )}
     </div>
   )

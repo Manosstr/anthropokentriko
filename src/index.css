@@ -89,6 +89,7 @@
     font-family: var(--font-serif);
     font-size: clamp(1.25rem, 1.6vw, 1.45rem);
     line-height: 1.75;
+    overflow-wrap: break-word;
   }
 
   .article-body > * + * {
@@ -100,6 +101,8 @@
   .article-body[data-article-html] > p:first-child {
     font-size: clamp(1.55rem, 2.25vw, 2rem);
     line-height: 1.48;
+    /* Keep the drop cap inside its own paragraph, even when the text is short. */
+    display: flow-root;
   }
 
   .article-body h2 {
@@ -159,7 +162,9 @@
   }
 
   .article-body table {
+    display: block;
     width: 100%;
+    overflow-x: auto;
     font-size: 1rem;
     border-collapse: collapse;
   }

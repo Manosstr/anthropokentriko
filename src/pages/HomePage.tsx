@@ -22,8 +22,8 @@ export function HomePage({ data }: { data: Extract<PageData, { type: "home" }> }
       {featured ? (
         <>
           <Hero kicker="Ιστορία · Ιδέες · Άνθρωπος" article={featured} as="h2" linkTitle />
-          <section className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[180px_minmax(0,720px)_1fr] lg:px-0">
-            <div className="hidden lg:block" />
+          <section className="mx-auto grid max-w-[1352px] gap-10 px-5 py-12 md:px-10 md:py-24 lg:grid-cols-[minmax(0,1fr)_200px] lg:px-14 xl:grid-cols-[180px_minmax(0,720px)_1fr]">
+            <div className="hidden xl:block" />
             <div className="article-body">
               <p className="lead">{featured.excerpt}</p>
               <a
@@ -33,7 +33,7 @@ export function HomePage({ data }: { data: Extract<PageData, { type: "home" }> }
                 Διάβασε ολόκληρο το άρθρο <ArrowIcon />
               </a>
             </div>
-            <aside id="topics" className="hidden border-l border-[#211f1b]/15 pl-8 lg:block">
+            <aside id="topics" className="border-t border-[#211f1b]/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <p className="mb-6 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
                 Θεματικές
               </p>

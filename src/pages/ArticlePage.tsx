@@ -74,7 +74,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
         as="h1"
       />
 
-      <section className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[180px_minmax(0,720px)_1fr] lg:px-0">
+      <section className="mx-auto grid max-w-[1352px] gap-10 px-5 py-12 md:px-10 md:py-24 lg:grid-cols-[150px_minmax(0,1fr)_170px] lg:gap-8 lg:px-14 xl:grid-cols-[180px_minmax(0,720px)_1fr] xl:gap-10">
         <aside className="lg:sticky lg:top-8 lg:self-start">
           <p className="mb-5 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
             Μοιράσου το άρθρο
@@ -82,7 +82,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
           <ShareLinks url={url} title={article.title} />
         </aside>
 
-        <article>
+        <article className="min-w-0">
           {article.toc.length > 0 && (
             <nav aria-label="Περιεχόμενα" className="mb-12 border-y border-[#211f1b]/20 py-6">
               <p className="mb-4 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
@@ -131,7 +131,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
           )}
         </article>
 
-        <aside className="border-t border-[#211f1b]/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+        <aside className="border-t border-[#211f1b]/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 xl:pl-8">
           <p className="mb-6 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
             Θεματικές
           </p>
