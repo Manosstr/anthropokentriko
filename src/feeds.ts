@@ -53,6 +53,6 @@ ${items.join("\n")}
 
 export function buildRobots(siteUrl: string, indexing: boolean) {
   return indexing
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\n`
+    ? `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\nSitemap: ${absoluteUrl("/en/sitemap.xml", siteUrl)}\n`
     : "User-agent: *\nDisallow: /\n"
 }

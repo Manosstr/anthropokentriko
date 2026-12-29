@@ -4,20 +4,29 @@ import type {
   CategoryInfo,
   Content,
 } from "./content/types"
+import { t } from "./i18n"
 import { slugify } from "./lib/slugify"
 import {
   absoluteAssetUrl,
+  aboutPath,
   absoluteUrl,
   articlePath,
+  articlesPath,
   categoryPath,
+  otherSegments,
+  segments,
   tagPath,
 } from "./lib/url"
-import { site } from "./site.config"
+import { otherSite, site } from "./site.config"
 import type { HeadData } from "./seo"
 
 export type Crumb = { name: string; path: string }
 
-type Shared = { categories: CategoryInfo[] }
+type Shared = {
+  categories: CategoryInfo[]
+  /** The same page in the other language (falls back to its home page). */
+  otherPath?: string
+}
 
 type HomeData = {
   type: "home"
@@ -82,8 +91,8 @@ export function getTags(content: Content) {
 export function listPaths(content: Content): string[] {
   return [
     "/",
-    "/arthra/",
-    "/sxetika/",
+    articlesPath,
+    aboutPath,
     ...content.articles.map((a) => articlePath(a.slug)),
     ...getCategories(content).map((c) => categoryPath(c.slug)),
     ...getTags(content).map((t) => tagPath(t.slug)),
@@ -134,14 +143,14 @@ function authorJsonLd(siteUrl: string) {
     ? {
         "@type": "Person",
         name: site.author.name,
-        url: absoluteUrl("/sxetika/", siteUrl),
+        url: absoluteUrl(aboutPath, siteUrl),
       }
     : publisherJsonLd(siteUrl)
 }
 
-const home: Crumb = { name: "Αρχική", path: "/" }
+const home: Crumb = { name: t.home, path: "/" }
 
-export function resolvePage(
+function resolvePageInLanguage(
   rawPath: string,
   content: Content,
   siteUrl: string,
@@ -189,7 +198,7 @@ export function resolvePage(
     }
   }
 
-  const articleMatch = path.match(/^\/arthra\/([^/]+)\/$/)
+  const articleMatch = path.match(new RegExp(`^/${segments.articles}/([^/]+)/$`))
   const article =
     articleMatch && content.articles.find((a) => a.slug === articleMatch[1])
   if (article) {
@@ -246,22 +255,25 @@ export function resolvePage(
     }
   }
 
-  if (path === "/arthra/") {
-    const crumbs = [home, { name: "Άρθρα", path }]
+  if (path === articlesPath) {
+    const crumbs = [home, { name: t.articles, path }]
     return {
       data: {
         type: "listing",
         categories,
-        kicker: "Από το αρχείο",
-        title: "Όλα τα άρθρα",
-        intro: "Αναζήτησε ανάμεσα σε όλα τα κείμενα ή διάλεξε μια θεματική.",
+        kicker: t.archive,
+        title: t.allArticles,
+        intro: t.archiveIntro,
         articles: content.articles.map(summarize),
         searchable: true,
         crumbs,
       },
       head: {
-        title: `Όλα τα άρθρα · ${site.name}`,
-        description: `Το αρχείο του ${site.name}: όλα τα άρθρα για ${site.tagline.replace(/ · /g, ", ").toLowerCase()}.`,
+        title: `${t.allArticles} · ${site.name}`,
+        description: t.archiveDescription(
+          site.name,
+          site.tagline.replace(/ · /g, ", ").toLowerCase(),
+        ),
         path,
         image: latestCover?.cover,
         type: "website",
@@ -270,7 +282,7 @@ export function resolvePage(
     }
   }
 
-  const categoryMatch = path.match(/^\/thematiki\/([^/]+)\/$/)
+  const categoryMatch = path.match(new RegExp(`^/${segments.category}/([^/]+)/$`))
   const category =
     categoryMatch && categories.find((c) => c.slug === categoryMatch[1])
   if (category) {
@@ -282,7 +294,7 @@ export function resolvePage(
       data: {
         type: "listing",
         categories,
-        kicker: "Θεματική",
+        kicker: t.theme,
         title: category.name,
         articles: articles.map(summarize),
         searchable: false,
@@ -290,11 +302,11 @@ export function resolvePage(
         activeCategory: category.slug,
       },
       head: {
-        title: `${category.name} · Άρθρα · ${site.name}`,
-        description: `Άρθρα στη θεματική «${category.name}»: ${articles
+        title: `${category.name} · ${t.articles} · ${site.name}`,
+        description: t.themeDescription(category.name, articles
           .slice(0, 3)
           .map((a) => a.title)
-          .join(", ")}.`.slice(0, 160),
+          .join(", ")).slice(0, 160),
         path,
         image: articles.find((a) => a.cover)?.cover,
         type: "website",
@@ -303,7 +315,7 @@ export function resolvePage(
     }
   }
 
-  const tagMatch = path.match(/^\/etiketa\/([^/]+)\/$/)
+  const tagMatch = path.match(new RegExp(`^/${segments.tag}/([^/]+)/$`))
   const tag = tagMatch && getTags(content).find((t) => t.slug === tagMatch[1])
   if (tag) {
     const articles = content.articles.filter((a) =>
@@ -311,14 +323,14 @@ export function resolvePage(
     )
     const crumbs = [
       home,
-      { name: "Άρθρα", path: "/arthra/" },
+      { name: t.articles, path: articlesPath },
       { name: tag.name, path },
     ]
     return {
       data: {
         type: "listing",
         categories,
-        kicker: "Λέξη-κλειδί",
+        kicker: t.keyword,
         title: tag.name,
         articles: articles.map(summarize),
         searchable: false,
@@ -326,10 +338,10 @@ export function resolvePage(
       },
       head: {
         title: `${tag.name} · ${site.name}`,
-        description: `Άρθρα για «${tag.name}»: ${articles
+        description: t.tagDescription(tag.name, articles
           .slice(0, 3)
           .map((a) => a.title)
-          .join(", ")}.`.slice(0, 160),
+          .join(", ")).slice(0, 160),
         path,
         image: articles.find((a) => a.cover)?.cover,
         type: "website",
@@ -338,12 +350,12 @@ export function resolvePage(
     }
   }
 
-  if (path === "/sxetika/") {
-    const crumbs = [home, { name: "Σχετικά", path }]
+  if (path === aboutPath) {
+    const crumbs = [home, { name: t.about, path }]
     return {
       data: { type: "about", categories },
       head: {
-        title: `Σχετικά · ${site.name}`,
+        title: `${t.about} · ${site.name}`,
         description: `${site.about} ${site.author.bio}`.slice(0, 160),
         path,
         type: "website",
@@ -355,7 +367,7 @@ export function resolvePage(
   return {
     data: { type: "notfound", categories },
     head: {
-      title: `Η σελίδα δεν βρέθηκε · ${site.name}`,
+      title: `${t.notFoundHead} · ${site.name}`,
       description: site.description,
       path,
       type: "website",
@@ -363,4 +375,30 @@ export function resolvePage(
       noindex: true,
     },
   }
+}
+
+/** The path of the same page in the other language, or undefined if there is none. */
+function findOtherPath(data: PageData, head: HeadData, content: Content): string | undefined {
+  if (data.type === "home") return "/"
+  if (data.type === "about") return `/${otherSegments.about}/`
+  if (data.type === "article")
+    return data.article.otherSlug
+      ? `/${otherSegments.articles}/${data.article.otherSlug}/`
+      : undefined
+  if (data.type !== "listing") return undefined
+  if (head.path === articlesPath) return `/${otherSegments.articles}/`
+  if (data.activeCategory) {
+    const index = site.categories.findIndex((name) => slugify(name) === data.activeCategory)
+    const other = otherSite.categories[index]
+    // Only link to a topic page that really exists in the other language.
+    if (other && content.otherCategories.includes(other))
+      return `/${otherSegments.category}/${slugify(other)}/`
+  }
+  return undefined
+}
+
+export function resolvePage(rawPath: string, content: Content, siteUrl: string): ResolvedPage {
+  const { data, head } = resolvePageInLanguage(rawPath, content, siteUrl)
+  const otherPath = findOtherPath(data, head, content)
+  return { data: { ...data, otherPath }, head: { ...head, otherPath } }
 }

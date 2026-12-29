@@ -1,5 +1,6 @@
-import { BASE, absoluteAssetUrl, absoluteUrl } from "./lib/url"
-import { site } from "./site.config"
+import { lang } from "./lang"
+import { BASE, absoluteAssetUrl, absoluteUrl, otherSiteUrl } from "./lib/url"
+import { otherSite, site } from "./site.config"
 
 export type HeadData = {
   title: string
@@ -15,6 +16,8 @@ export type HeadData = {
   tags?: string[]
   jsonLd: object[]
   noindex?: boolean
+  /** The same page in the other language. */
+  otherPath?: string
 }
 
 function esc(value: string) {
@@ -41,17 +44,34 @@ export function renderHead(
       ? "index, follow, max-image-preview:large"
       : "noindex, nofollow"
 
+  // Tells Google which page to show to Greek readers and which to everyone else.
+  const other =
+    head.otherPath && !head.noindex
+      ? absoluteUrl(head.otherPath, otherSiteUrl(siteUrl))
+      : undefined
+  const alternate = (code: string, url: string) =>
+    `<link rel="alternate" hreflang="${code}" href="${esc(url)}">`
+  const alternates = other
+    ? [
+        alternate(lang, canonical),
+        alternate(otherSite.language, other),
+        alternate("x-default", lang === "en" ? canonical : other),
+      ]
+    : []
+
   return [
     `<title>${esc(head.title)}</title>`,
     meta("name", "description", head.description),
     meta("name", "robots", robots),
     head.noindex ? "" : `<link rel="canonical" href="${esc(canonical)}">`,
+    ...alternates,
     `<link rel="icon" type="image/png" href="${esc(BASE)}favicon.png">`,
     `<link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${esc(absoluteUrl("/rss.xml", siteUrl))}">`,
     `<link rel="preconnect" href="https://fonts.googleapis.com">`,
     `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`,
     meta("property", "og:site_name", site.name),
     meta("property", "og:locale", site.locale),
+    meta("property", "og:locale:alternate", other ? otherSite.locale : undefined),
     meta("property", "og:type", head.type),
     meta("property", "og:title", head.title),
     meta("property", "og:description", head.description),

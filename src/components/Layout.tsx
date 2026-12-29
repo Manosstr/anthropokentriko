@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react"
-import { href } from "@/lib/url"
-import { site } from "@/site.config"
+import { t } from "@/i18n"
+import { OTHER_BASE, aboutPath, articlesPath, href, segments } from "@/lib/url"
+import { otherSite, site } from "@/site.config"
 
 const navLinks = [
-  { label: "Θέματα", to: "/arthra/#thematikes" },
-  { label: "Άρθρα", to: "/arthra/" },
-  { label: "Σχετικά", to: "/sxetika/" },
+  { label: t.topics, to: `${articlesPath}#${segments.topics}` },
+  { label: t.articles, to: articlesPath },
+  { label: t.about, to: aboutPath },
 ]
 
 export function ArrowIcon() {
@@ -25,7 +26,22 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   )
 }
 
-function Header() {
+function LanguageLink({ otherPath }: { otherPath?: string }) {
+  return (
+    <a
+      href={OTHER_BASE + (otherPath ?? "/").replace(/^\//, "")}
+      lang={otherSite.language}
+      hrefLang={otherSite.language}
+      aria-label={t.switchLabel}
+      title={t.switchLabel}
+      className="grid h-11 min-w-11 place-items-center rounded-full border border-[#211f1b]/30 px-3 text-xs font-semibold tracking-[0.13em] hover:border-[#a34435] hover:text-[#a34435]"
+    >
+      {t.switchTo}
+    </a>
+  )
+}
+
+function Header({ otherPath }: { otherPath?: string }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -33,13 +49,13 @@ function Header() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 md:px-10 lg:px-14">
         <a
           href={href("/")}
-          className="font-serif text-[1.8rem] leading-none tracking-[-0.04em]"
-          aria-label={`${site.name} – Αρχική`}
+          className="font-serif text-[clamp(1.4rem,7.5vw,1.8rem)] leading-none tracking-[-0.04em]"
+          aria-label={`${site.name} – ${t.home}`}
         >
           <Logo />
         </a>
         <nav
-          aria-label="Κύρια πλοήγηση"
+          aria-label={t.mainNav}
           className="hidden items-center gap-9 text-xs font-semibold uppercase tracking-[0.13em] md:flex"
         >
           {navLinks.map((link) => (
@@ -47,11 +63,14 @@ function Header() {
               {link.label}
             </a>
           ))}
+          <LanguageLink otherPath={otherPath} />
         </nav>
+        <div className="flex items-center gap-2 md:hidden">
+        <LanguageLink otherPath={otherPath} />
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="grid size-11 place-items-center rounded-full border border-[#211f1b]/30 md:hidden"
-          aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+          className="grid size-11 place-items-center rounded-full border border-[#211f1b]/30"
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
         >
@@ -60,11 +79,12 @@ function Header() {
             <span className="h-px w-4 bg-current" />
           </span>
         </button>
+        </div>
       </div>
       {menuOpen && (
         <nav
           id="mobile-menu"
-          aria-label="Κύρια πλοήγηση"
+          aria-label={t.mainNav}
           className="flex flex-col border-t border-[#211f1b]/15 px-5 py-3 text-base font-semibold md:hidden"
         >
           {navLinks.map((link) => (
@@ -115,23 +135,23 @@ function Footer() {
           </p>
         </div>
         <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[#858681]">
-          © {new Date().getFullYear()} {site.name} · Με επίκεντρο τον άνθρωπο
+          © {new Date().getFullYear()} {site.name} · {t.motto}
         </p>
       </div>
     </footer>
   )
 }
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, otherPath }: { children: ReactNode; otherPath?: string }) {
   return (
     <div className="min-h-screen bg-[#f3efe7] text-[#211f1b]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#211f1b] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
       >
-        Μετάβαση στο περιεχόμενο
+        {t.skip}
       </a>
-      <Header />
+      <Header otherPath={otherPath} />
       <main id="main">{children}</main>
       <Footer />
     </div>

@@ -5,7 +5,8 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 const root = process.cwd()
-const dist = path.join(root, "dist")
+const isEn = process.env.SITE_LANG === "en"
+const dist = path.join(root, isEn ? "dist/en" : "dist")
 const ssrDir = path.join(root, "dist-ssr")
 
 const siteJson = JSON.parse(
@@ -23,6 +24,7 @@ let siteUrl =
     ? basePath
     : `http://localhost:4173${basePath}`)
 if (!siteUrl.endsWith("/")) siteUrl += "/"
+if (isEn) siteUrl += "en/"
 
 const ssr = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
@@ -60,7 +62,9 @@ for (const route of routes) {
 await write("404.html", page("/404/"))
 await write("sitemap.xml", ssr.sitemap(siteUrl))
 await write("rss.xml", ssr.rss(siteUrl))
-await write("robots.txt", ssr.robots(siteUrl, indexing))
+// Only the robots.txt at the root of the domain counts; it lists both sitemaps.
+if (isEn) await fs.rm(path.join(dist, "robots.txt"), { force: true })
+else await write("robots.txt", ssr.robots(siteUrl, indexing))
 await fs.rm(ssrDir, { recursive: true, force: true })
 
 console.log(`\n✓ ${routes.length} σελίδες δημιουργήθηκαν για ${siteUrl}`)

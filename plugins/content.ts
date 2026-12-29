@@ -4,6 +4,8 @@ import { Marked, type Tokens } from "marked"
 import markedFootnote from "marked-footnote"
 import YAML from "yaml"
 import type { Plugin } from "vite"
+import { t } from "../src/i18n"
+import { isEn } from "../src/lang"
 import { slugify } from "../src/lib/slugify"
 import { site } from "../src/site.config"
 import type { Article, Content, TocItem } from "../src/content/types"
@@ -16,7 +18,10 @@ import type { Article, Content, TocItem } from "../src/content/types"
 
 const VIRTUAL_ID = "virtual:content"
 const RESOLVED_ID = "\0" + VIRTUAL_ID
-export const CONTENT_DIR = "content/articles"
+const GREEK_DIR = "content/articles"
+const ENGLISH_DIR = "content/articles-en"
+export const CONTENT_DIR = isEn ? ENGLISH_DIR : GREEK_DIR
+const OTHER_DIR = isEn ? GREEK_DIR : ENGLISH_DIR
 
 const WORDS_PER_MINUTE = 200
 
@@ -81,7 +86,7 @@ function asList(value: unknown): string[] {
     .filter(Boolean)
 }
 
-const dateFormatter = new Intl.DateTimeFormat("el-GR", {
+const dateFormatter = new Intl.DateTimeFormat(isEn ? "en-GB" : "el-GR", {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -112,9 +117,9 @@ function renderMarkdown(markdown: string, base: string) {
   const marked = new Marked({ gfm: true })
   marked.use(
     markedFootnote({
-      description: "Σημειώσεις",
+      description: t.notes,
       headingClass: "footnotes-title",
-      backRefLabel: "Επιστροφή στην παραπομπή {0}",
+      backRefLabel: t.backToRef,
     }),
   )
   marked.use({
@@ -148,6 +153,24 @@ function renderMarkdown(markdown: string, base: string) {
   return { html, toc, imagesWithoutAlt }
 }
 
+type Frontmatter = { slug: string; category: string; translationOf: string }
+
+/** Slugs and topics of the published articles in the other language. */
+function readOther(root: string): Frontmatter[] {
+  const dir = path.resolve(root, OTHER_DIR)
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+    .map((file) => parseFrontmatter(fs.readFileSync(path.join(dir, file), "utf8")).data)
+    .filter((data) => data.draft !== true && data.draft !== "true")
+    .map((data) => ({
+      slug: slugify(asString(data.slug) || asString(data.title)),
+      category: asString(data.category),
+      translationOf: slugify(asString(data.translation_of)),
+    }))
+}
+
 export function loadContent(root: string, base: string): Content {
   const dir = path.resolve(root, CONTENT_DIR)
   const warnings: string[] = []
@@ -159,6 +182,7 @@ export function loadContent(root: string, base: string): Content {
         .sort()
     : []
 
+  const others = readOther(root)
   const seenSlugs = new Set<string>()
   const seenTitles = new Map<string, string>()
 
@@ -191,6 +215,14 @@ export function loadContent(root: string, base: string): Content {
         `έχει τον ίδιο τίτλο με το ${seenTitles.get(titleKey)}. Κάθε άρθρο θέλει μοναδικό τίτλο.`,
       )
     seenTitles.set(titleKey, file)
+
+    // English articles name the Greek article they translate (translation_of).
+    const translationOf = slugify(asString(data.translation_of))
+    const otherSlug = isEn
+      ? others.find((other) => other.slug === translationOf)?.slug
+      : others.find((other) => other.translationOf === slug)?.slug
+    if (isEn && !otherSlug)
+      warn("δεν συνδέεται με δημοσιευμένο ελληνικό άρθρο (translation_of).")
 
     let date = asDate(data.date)
     if (!date) {
@@ -273,6 +305,7 @@ export function loadContent(root: string, base: string): Content {
       coverCaption: asString(data.cover_caption) || undefined,
       readingTime: Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE)),
       featured: data.featured === true,
+      otherSlug,
       html,
       excerpt: truncate(firstParagraph, 320),
       toc: toc.length >= 3 ? toc : [],
@@ -283,7 +316,7 @@ export function loadContent(root: string, base: string): Content {
   articles.sort(
     (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
   )
-  return { articles, warnings }
+  return { articles, warnings, otherCategories: [...new Set(others.map((o) => o.category))] }
 }
 
 export function contentPlugin(): Plugin {

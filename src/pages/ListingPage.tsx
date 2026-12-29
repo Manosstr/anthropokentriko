@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react"
 import { ArticleGrid, Breadcrumbs, SectionHeading } from "@/components/Sections"
+import { t } from "@/i18n"
 import { normalizeForSearch } from "@/lib/slugify"
-import { categoryPath, href } from "@/lib/url"
+import { categoryPath, href, segments } from "@/lib/url"
 import type { PageData } from "@/routes"
 
 export function ListingPage({ data }: { data: Extract<PageData, { type: "listing" }> }) {
@@ -33,7 +34,7 @@ export function ListingPage({ data }: { data: Extract<PageData, { type: "listing
         as="h1"
         kicker={data.kicker}
         title={data.title}
-        aside={`${data.articles.length} ${data.articles.length === 1 ? "άρθρο" : "άρθρα"}`}
+        aside={t.count(data.articles.length)}
       />
       {data.intro && (
         <p className="-mt-4 mb-10 max-w-2xl font-serif text-xl italic text-[#5c5952]">
@@ -48,20 +49,20 @@ export function ListingPage({ data }: { data: Extract<PageData, { type: "listing
               htmlFor="search"
               className="mb-3 block text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]"
             >
-              Αναζήτηση
+              {t.search}
             </label>
             <input
               id="search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="π.χ. Όμηρος, κλέος, εκπαίδευση…"
+              placeholder={t.searchPlaceholder}
               className="w-full border border-[#211f1b]/35 bg-transparent px-5 py-4 font-serif text-lg outline-none placeholder:text-[#777168] focus:border-[#a34435]"
             />
           </div>
-          <div id="thematikes">
+          <div id={segments.topics}>
             <p className="mb-3 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
-              Θεματικές
+              {t.themes}
             </p>
             <div className="flex flex-wrap gap-2">
               {data.categories.map((category) => (
@@ -83,7 +84,7 @@ export function ListingPage({ data }: { data: Extract<PageData, { type: "listing
         <ArticleGrid articles={results} />
       ) : (
         <p className="font-serif text-2xl italic text-[#5c5952]" aria-live="polite">
-          Δεν βρέθηκαν άρθρα για «{query}».
+          {t.noResults(query)}
         </p>
       )}
     </section>

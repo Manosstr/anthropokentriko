@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react"
 import type { ArticleSummary, CategoryInfo } from "@/content/types"
-import { articlePath, categoryPath, href } from "@/lib/url"
+import { t } from "@/i18n"
+import { aboutPath, articlePath, categoryPath, href } from "@/lib/url"
 import { site } from "@/site.config"
 import { ArrowIcon } from "./Layout"
 
@@ -59,7 +60,7 @@ export function Hero({ kicker, article, as: Heading, linkTitle, children }: Hero
           <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[0.67rem] font-semibold uppercase tracking-[0.14em]">
             <time dateTime={article.date}>{article.dateLabel}</time>
             {article.author && <span>{article.author}</span>}
-            <span>{article.readingTime} λεπτά ανάγνωσης</span>
+            <span>{t.readingTime(article.readingTime)}</span>
           </div>
           {children}
         </div>
@@ -191,15 +192,15 @@ export function AboutBand({ withLink = true }: { withLink?: boolean }) {
     <section id="about" className="bg-[#243129] text-[#f3efe7]">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:px-14 lg:py-28">
         <p className="text-[0.67rem] font-semibold uppercase tracking-[0.18em] text-[#d8ad91]">
-          Η ιδέα πίσω από το περιοδικό
+          {t.aboutKicker}
         </p>
         <div>
           <p className="font-serif text-[clamp(2.5rem,5vw,4.7rem)] leading-[1.04] tracking-[-0.035em]">
             {site.about}
           </p>
           {withLink && (
-            <a href={href("/sxetika/")} className="read-link mt-10 border-b border-[#f3efe7]/40 pb-2">
-              Ανακάλυψε περισσότερα <ArrowIcon />
+            <a href={href(aboutPath)} className="read-link mt-10 border-b border-[#f3efe7]/40 pb-2">
+              {t.discover} <ArrowIcon />
             </a>
           )}
         </div>
@@ -220,29 +221,29 @@ export function Newsletter() {
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 md:px-10 lg:grid-cols-2 lg:px-14 lg:py-20">
         <div>
           <p className="mb-4 text-[0.67rem] font-semibold uppercase tracking-[0.18em] text-[#a34435]">
-            Το γράμμα μας
+            {t.letterKicker}
           </p>
-          <h2 className="font-serif text-4xl tracking-[-0.03em]">Ιδέες που αξίζει να μείνουν.</h2>
+          <h2 className="font-serif text-4xl tracking-[-0.03em]">{t.letterTitle}</h2>
         </div>
         <div>
           {subscribed ? (
             <p className="border-t border-[#211f1b]/25 pt-5 font-serif text-2xl italic text-[#a34435]">
-              Ευχαριστούμε. Θα τα ξαναπούμε σύντομα.
+              {t.letterThanks}
             </p>
           ) : (
             <form onSubmit={subscribe} className="flex flex-col gap-3 sm:flex-row">
               <label className="sr-only" htmlFor="email">
-                Διεύθυνση email
+                {t.emailLabel}
               </label>
               <input
                 id="email"
                 type="email"
                 required
-                placeholder="Η διεύθυνση email σου"
+                placeholder={t.emailPlaceholder}
                 className="min-w-0 flex-1 border border-[#211f1b]/35 bg-transparent px-5 py-4 text-sm outline-none placeholder:text-[#777168] focus:border-[#a34435]"
               />
               <button className="bg-[#a34435] px-7 py-4 text-[0.67rem] font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#7f3127]">
-                Εγγραφή
+                {t.subscribe}
               </button>
             </form>
           )}
@@ -262,7 +263,7 @@ export function Breadcrumbs({
 }) {
   const visible = showCurrent ? crumbs : crumbs.slice(0, -1)
   return (
-    <nav aria-label="Διαδρομή">
+    <nav aria-label={t.breadcrumbs}>
       <ol className="flex flex-wrap items-center gap-x-2">
         {visible.map((crumb, index) => (
           <li key={crumb.path} className="flex items-center gap-x-2">

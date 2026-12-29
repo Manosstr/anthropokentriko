@@ -6,6 +6,18 @@ import path from "node:path"
 
 import siteConfiguration from "./.figma/make/site.json"
 import { contentPlugin } from "./plugins/content"
+import { isEn, lang } from "./src/lang"
+import { site } from "./src/site.config"
+
+// The English version is the same project, built under en/ (see scripts/build.mjs).
+const languageConfiguration = isEn
+  ? {
+      ...siteConfiguration,
+      title: site.name,
+      description: site.description,
+      language: lang,
+    }
+  : siteConfiguration
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -13,9 +25,11 @@ export default defineConfig(({ mode }) => {
   const emitSourcemaps = mode === "development"
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL
-      ? `${process.env.FIGMA_PUBLIC_URL}/`
-      : process.env.BASE_PATH || "/",
+    base:
+      (process.env.FIGMA_PUBLIC_URL
+        ? `${process.env.FIGMA_PUBLIC_URL}/`
+        : process.env.BASE_PATH || "/") + (isEn ? "en/" : ""),
+    define: { "process.env.SITE_LANG": JSON.stringify(lang) },
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
@@ -24,7 +38,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       contentPlugin(),
-      figmaSiteConfiguration(siteConfiguration),
+      figmaSiteConfiguration(languageConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: "/src/**/*.stories.{ts,tsx,js,jsx}" }),

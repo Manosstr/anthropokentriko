@@ -7,6 +7,7 @@ import {
   SectionHeading,
   TopicsList,
 } from "@/components/Sections"
+import { t } from "@/i18n"
 import { href, tagPath } from "@/lib/url"
 import type { PageData } from "@/routes"
 
@@ -31,7 +32,7 @@ function ShareLinks({ url, title }: { url: string; title: string }) {
           onClick={() => navigator.share({ title, url }).catch(() => {})}
           className="social-link text-left"
         >
-          Κοινοποίηση
+          {t.share}
         </button>
       )}
       <a
@@ -57,7 +58,7 @@ function ShareLinks({ url, title }: { url: string; title: string }) {
         Email
       </a>
       <button onClick={copy} className="social-link text-left" aria-live="polite">
-        {copied ? "Αντιγράφηκε" : "Αντιγραφή συνδέσμου"}
+        {copied ? t.copied : t.copyLink}
       </button>
     </div>
   )
@@ -77,16 +78,16 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
       <section className="mx-auto grid max-w-[1352px] gap-10 px-5 py-12 md:px-10 md:py-24 lg:grid-cols-[150px_minmax(0,1fr)_170px] lg:gap-8 lg:px-14 xl:grid-cols-[180px_minmax(0,720px)_1fr] xl:gap-10">
         <aside className="lg:sticky lg:top-8 lg:self-start">
           <p className="mb-5 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
-            Μοιράσου το άρθρο
+            {t.shareArticle}
           </p>
           <ShareLinks url={url} title={article.title} />
         </aside>
 
         <article className="min-w-0">
           {article.toc.length > 0 && (
-            <nav aria-label="Περιεχόμενα" className="mb-12 border-y border-[#211f1b]/20 py-6">
+            <nav aria-label={t.contents} className="mb-12 border-y border-[#211f1b]/20 py-6">
               <p className="mb-4 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
-                Περιεχόμενα
+                {t.contents}
               </p>
               <ol className="list-decimal space-y-2 pl-5 font-serif text-lg">
                 {article.toc.map((item) => (
@@ -109,7 +110,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
           {article.tags.length > 0 && (
             <div className="mt-14 border-y border-[#211f1b]/20 py-7">
               <p className="text-sm font-medium">
-                Λέξεις-κλειδιά:{" "}
+                {t.keywords}{" "}
                 {article.tags.map((tag, index) => (
                   <span key={tag.slug}>
                     {index > 0 && ", "}
@@ -124,7 +125,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
               </p>
               {article.updated && article.updated !== article.date && (
                 <p className="mt-3 text-xs text-[#777168]">
-                  Τελευταία ενημέρωση: <time dateTime={article.updated}>{article.updated}</time>
+                  {t.updated} <time dateTime={article.updated}>{article.updated}</time>
                 </p>
               )}
             </div>
@@ -133,7 +134,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
 
         <aside className="border-t border-[#211f1b]/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 xl:pl-8">
           <p className="mb-6 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
-            Θεματικές
+            {t.themes}
           </p>
           <TopicsList categories={categories} active={article.categorySlug} />
         </aside>
@@ -141,7 +142,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
 
       {related.length > 0 && (
         <section className="mx-auto max-w-[1440px] border-t border-[#211f1b]/20 px-5 py-20 md:px-10 lg:px-14 lg:py-28">
-          <SectionHeading kicker="Συνέχισε την ανάγνωση" title="Σχετικά άρθρα" />
+          <SectionHeading kicker={t.keepReading} title={t.related} />
           <ArticleGrid articles={related} />
         </section>
       )}

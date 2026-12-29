@@ -21,6 +21,8 @@ export type ArticleSummary = {
   coverCaption?: string
   readingTime: number
   featured: boolean
+  /** Slug of the same article in the other language, if it has been translated. */
+  otherSlug?: string
 }
 
 export type TocItem = { id: string; text: string }
@@ -35,6 +37,8 @@ export type Article = ArticleSummary & {
 export type Content = {
   articles: Article[]
   warnings: string[]
+  /** Topics that have at least one published article in the other language. */
+  otherCategories: string[]
 }
 
 export type CategoryInfo = { name: string; slug: string; count: number }

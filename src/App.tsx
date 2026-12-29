@@ -7,7 +7,7 @@ import type { PageData } from "./routes"
 
 export default function App({ data }: { data: PageData }) {
   return (
-    <Layout>
+    <Layout otherPath={data.otherPath}>
       {data.type === "home" && <HomePage data={data} />}
       {data.type === "article" && <ArticlePage data={data} />}
       {data.type === "listing" && <ListingPage data={data} />}
