@@ -76,7 +76,7 @@ export function ArticlePage({ data }: { data: Extract<PageData, { type: "article
       />
 
       <section className="mx-auto grid max-w-[1352px] gap-10 px-5 py-12 md:px-10 md:py-24 lg:grid-cols-[150px_minmax(0,1fr)_170px] lg:gap-8 lg:px-14 xl:grid-cols-[180px_minmax(0,720px)_1fr] xl:gap-10">
-        <aside className="lg:sticky lg:top-8 lg:self-start">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
           <p className="mb-5 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-[#777168]">
             {t.shareArticle}
           </p>

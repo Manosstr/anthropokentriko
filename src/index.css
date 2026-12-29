@@ -9,6 +9,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep section links clear of the sticky menu. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
